@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIA ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:black;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* NETFLIX INTRO */
+.intro{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  animation:fadeOut 4s ease forwards;
+  animation-delay:4s;
+}
+
+.logo{
+  font-size:6rem;
+  font-weight:900;
+  color:#e50914;
+  letter-spacing:20px;
+  opacity:0;
+  animation:logoReveal 3s ease forwards;
+}
+
+@keyframes logoReveal{
+  0%{opacity:0;letter-spacing:50px;transform:scale(1.5);}
+  100%{opacity:1;letter-spacing:20px;transform:scale(1);}
+}
+
+@keyframes fadeOut{
+  to{opacity:0;visibility:hidden;}
+}
+
+/* HERO VIDEO BACKGROUND */
+.hero{
+  position:relative;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero video{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  z-index:-1;
+}
+
+.hero-content h1{
+  font-size:4rem;
+  font-weight:900;
+}
+
+.hero-content p{
+  margin-top:20px;
+  font-size:1.3rem;
+  opacity:0.8;
+}
+
+/* SECTION STYLE */
+section{
+  min-height:100vh;
+  padding:100px 10%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s;
+  background:linear-gradient(to bottom,#000,#111);
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* GLASS CARD */
+.glass{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(15px);
+  padding:50px;
+  border-radius:20px;
+  max-width:900px;
+  box-shadow:0 0 40px rgba(229,9,20,0.4);
+  transition:0.5s;
+}
+
+.glass:hover{
+  transform:scale(1.05);
+}
+
+/* GALLERY */
+.gallery{
+  display:flex;
+  flex-wrap:wrap;
+  gap:30px;
+  justify-content:center;
+}
+
+.gallery img,
+.gallery video{
+  width:300px;
+  height:200px;
+  object-fit:cover;
+  border-radius:15px;
+  transition:0.4s;
+  box-shadow:0 0 20px rgba(255,255,255,0.2);
+}
+
+.gallery img:hover,
+.gallery video:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 40px #e50914;
+}
+
+/* BUTTON */
+button{
+  margin-top:30px;
+  padding:15px 40px;
+  border:none;
+  border-radius:50px;
+  background:#e50914;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:white;
+  color:#e50914;
+  transform:scale(1.1);
+}
+
+footer{
+  padding:30px;
+  text-align:center;
+  background:black;
+  opacity:0.6;
+}
+/* LOVE LETTER UPGRADE */
+.love-letter {
+  background: linear-gradient(to bottom, #000000, #140000);
+}
+
+.love-card {
+  max-width: 800px;
+  padding: 70px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(25px);
+  box-shadow: 0 0 60px rgba(229, 9, 20, 0.3);
+  transition: 0.5s;
+}
+
+.love-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 80px rgba(229, 9, 20, 0.6);
+}
+
+.love-title {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  background: linear-gradient(45deg, #ff4d6d, #ffccd5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.divider {
+  width: 80px;
+  height: 3px;
+  background: #e50914;
+  margin: 20px auto 40px auto;
+  border-radius: 5px;
+  box-shadow: 0 0 10px #e50914;
+}
+
+.love-text {
+  font-size: 1.2rem;
+  line-height: 2;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+  animation: fadeInText 2s ease forwards;
+}
+
+@keyframes fadeInText {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 0.9;
+    transform: translateY(0);
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- NETFLIX STYLE INTRO -->
+<div class="intro">
+  <div class="logo">PIA</div>
+</div>
+
+<!-- HERO WITH MP4 BACKGROUND -->
+<section class="hero">
+  <video autoplay muted loop>
+    <source src="hero-video.mp4" type="video/mp4">
+  </video>
+
+  <div class="hero-content">
+    <h1>PIA ❤️</h1>
+    <p>Happy Valentines Day, POWS!</p>
+    <button onclick="scrollDown()">Start Watching</button>
+  </div>
+</section>
+
+<!-- LOVE LETTER SECTION -->
+<section class="love-letter">
+  <div class="glass love-card">
+    
+
+    <div class="divider"></div>
+
+    <p class="love-text">
+      From the first moment I saw you, everything changed.<br><br>
+      You became my peace, my happiness, and my forever.<br><br>
+      This is our story — and it’s just getting started.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- IMAGE + VIDEO GALLERY -->
+<section>
+  <div class="gallery">
+
+    <!-- IMAGE PLACEHOLDER 1 -->
+    <img src="p1.jpg" alt="Memory 1">
+
+     <!-- MP4 VIDEO PLACEHOLDER -->
+    <video controls>
+      <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <!-- IMAGE PLACEHOLDER 2 -->
+    <img src="p2.jpg" alt="Memory 2">
+
+   
+
+  </div>
+</section>
+
+
+
+<audio autoplay loop>
+  <source src="Sugarfree - Burnout (Official Lyric Video).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function scrollDown(){
+  window.scrollBy({
+    top:window.innerHeight,
+    behavior:"smooth"
+  });
+}
+
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+  sections.forEach(sec=>{
+    const top=sec.getBoundingClientRect().top;
+    if(top<window.innerHeight-100){
+      sec.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
